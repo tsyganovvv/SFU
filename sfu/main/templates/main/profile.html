@@ -1,0 +1,107 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+</head>
+<body>
+    <div class="user-profile">
+        <div class="profile-header">
+            <img src="{% static 'images/start_avatar.jpeg' %}" alt="Аватар пользователя" class="user-avatar">
+            <h2 class="user-name">Анна Петрова</h2>
+            <p class="user-role">Gold статус</p>
+        </div>
+        
+        <div class="profile-stats">
+            <div class="stat">
+                <div class="stat-value">24</div>
+                <div class="stat-label">Заказы</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">8</div>
+                <div class="stat-label">Избранное</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">3</div>
+                <div class="stat-label">Купоны</div>
+            </div>
+        </div>
+        
+        <div class="profile-content">
+            <ul class="profile-menu">
+                <li class="menu-item active">
+                    <a href="" class="menu-link">
+                        <span class="menu-icon"><i class="fas fa-user"></i></span>
+                        <span>Мой профиль</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="" class="menu-link">
+                        <span class="menu-icon"><i class="fas fa-shopping-bag"></i></span>
+                        <span>Мои заказы</span>
+                        <span class="badge">3</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="{% url 'main:index' %}" class="menu-link">
+                        <span class="menu-icon"><i class="fas fa-heart"></i></span>
+                        <span>Главная</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="" class="menu-link">
+                        <span class="menu-icon"><i class="fas fa-tag"></i></span>
+                        <span>Мои купоны</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="" class="menu-link">
+                        <span class="menu-icon"><i class="fas fa-cog"></i></span>
+                        <span>Настройки</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="" class="menu-link">
+                        <span class="menu-icon"><i class="fas fa-question-circle"></i></span>
+                        <span>Вопросы</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="action-buttons">
+                <button class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Создать
+                </button>
+                <button class="btn btn-secondary">
+                    <i class="fas fa-sign-out-alt"></i> Выйти
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Добавляем обработчики для элементов меню
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Добавляем обработчики для кнопок
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,1 +1,72 @@
-1
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFU-store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+</head>
+<body>
+    <div class="container">
+        <!-- Навигационная панель -->
+        <nav>
+            <div class="nav-left">
+                <a href="#"><i class="fas fa-home"></i> Главная</a>
+                <a href="#"><i class="fas fa-info-circle"></i> Магазин</a>
+                <a href="#"><i class="fas fa-briefcase"></i> Корзина</a>
+                <a href="{% url 'main:profile' %}"><i class="fas fa-envelope"></i> Мой профиль</a>
+            </div>
+            <div class="nav-right">
+                <div class="time-display">
+                    <i class="fas fa-clock"></i> <span id="current-time">00:00:00</span>
+                </div>
+                <img src="{% static 'images/start_avatar.jpeg' %}" alt="Аватар пользователя" class="user-avatar">
+            </div>
+        </nav>
+        
+        <div class="content">
+            <div class="main-content">
+                <h1>Добро пожаловать в SFU-store</h1>
+                <p>Это простой и элегантный шаблон сайта с навигационной панелью, блоком для контента и футером. Навигация расположена слева, а время и аватар пользователя - справа.</p>
+                
+                <!-- Блок для картинки -->
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Пример изображения">
+                    <p>Красивый пейзаж с горами и озером</p>
+                </div>
+                
+                <p>Вы можете легко изменить контент этого блока, добавить свой текст, изображения или другие элементы. Шаблон полностью адаптивен и будет хорошо выглядеть на любом устройстве.</p>
+            </div>
+            
+            <div class="sidebar">
+                <h2>Личный кабинет</h2>
+                <p>Здесь вы можете разместить дополнительную информацию, ссылки или виджеты.</p>
+                <ul style="margin-left: 20px; margin-top: 15px;">
+                    <li><a href="{% url 'main:profile' %}">Мой профиль</a></li>
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#">Магазин</a></li>
+                    <li><a href="#">Корзина</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Футер -->
+        <footer>
+            <p>© 2025 SFU-store. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{% static 'js/time.js' %}"></script>
+
+</body>
+</html>
